@@ -1,0 +1,57 @@
+#include <stdio.h>
+
+int power(int base, int exp, int mod) {
+    int result = 1;
+    for (int i = 0; i < exp; i++)
+        result = (result * base) % mod;
+    return result;
+}
+
+int gcd(int a, int b) {
+    return b == 0 ? a : gcd(b, a % b);
+}
+
+int main() {
+    int p, q, n, phi, e, d, i;
+    char msg[100];
+    int cipher[100];
+
+    printf("Enter two prime numbers: ");
+    scanf("%d%d", &p, &q);
+
+    n = p * q;
+    phi = (p - 1) * (q - 1);
+
+    // Find public key
+    for (e = 2; e < phi; e++) {
+        if (gcd(e, phi) == 1)
+            break;
+    }
+
+    // Find private key
+    for (d = 1; d < phi; d++) {
+        if ((e * d) % phi == 1)
+            break;
+    }
+
+    printf("Public key: (%d, %d)\n", e, n);
+    printf("Private key: (%d, %d)\n", d, n);
+
+    printf("Enter message: ");
+    scanf(" %99[^\n]", msg);
+
+    // Encryption
+    printf("Encrypted message: ");
+    for (i = 0; msg[i] != '\0'; i++) {
+        cipher[i] = power(msg[i], e, n);
+        printf("%d ", cipher[i]);
+    }
+
+    // Decryption
+    printf("\nDecrypted message: ");
+    for (i = 0; msg[i] != '\0'; i++) {
+        printf("%c", power(cipher[i], d, n));
+    }
+
+    return 0;
+}
