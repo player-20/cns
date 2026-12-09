@@ -1,0 +1,34 @@
+#include <stdio.h>
+#include <string.h>
+#include <ctype.h>
+
+int main() {
+    char msg[100], key[100];
+    int i, k, len;
+
+    printf("Enter message: ");
+    scanf("%99s", msg);
+
+    printf("Enter key: ");
+    scanf("%99s", key);
+
+    len = strlen(key);
+
+    // Encryption
+    for (i = 0; msg[i] != '\0'; i++) {
+        k = toupper(key[i % len]) - 'A';
+        msg[i] = (toupper(msg[i]) - 'A' + k) % 26 + 'A';
+    }
+
+    printf("Encrypted message: %s\n", msg);
+
+    // Decryption
+    for (i = 0; msg[i] != '\0'; i++) {
+        k = toupper(key[i % len]) - 'A';
+        msg[i] = (msg[i] - 'A' - k + 26) % 26 + 'A';
+    }
+
+    printf("Decrypted message: %s\n", msg);
+
+    return 0;
+}
