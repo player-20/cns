@@ -1,0 +1,64 @@
+#include <stdio.h>
+#include <string.h>
+#include <ctype.h>
+
+int main() {
+    int a, b, c, d, i, j = 0, x, y;
+    int det, inv;
+    char msg[100], text[102];
+
+    printf("Enter 2x2 key matrix: ");
+    scanf("%d%d%d%d", &a, &b, &c, &d);
+
+    printf("Enter message: ");
+    scanf(" %99[^\n]", msg);
+
+    // Convert to uppercase and remove spaces
+    for (i = 0; msg[i] != '\0'; i++) {
+        if (isalpha(msg[i]))
+            text[j++] = toupper(msg[i]);
+    }
+
+    // Padding for odd length
+    if (j % 2 != 0)
+        text[j++] = 'X';
+
+    text[j] = '\0';
+
+    // Find determinant and its modular inverse
+    det = ((a*d - b*c) % 26 + 26) % 26;
+
+    for (inv = 1; inv < 26; inv++) {
+        if ((det * inv) % 26 == 1)
+            break;
+    }
+
+    if (inv == 26) {
+        printf("Invalid key matrix");
+        return 0;
+    }
+
+    // Encryption
+    for (i = 0; i < j; i += 2) {
+        x = text[i] - 'A';
+        y = text[i+1] - 'A';
+
+        text[i] = ((a*x + b*y)%26 + 26)%26 + 'A';
+        text[i+1] = ((c*x + d*y)%26 + 26)%26 + 'A';
+    }
+
+    printf("Encrypted message: %s\n", text);
+
+    // Decryption
+    for (i = 0; i < j; i += 2) {
+        x = text[i] - 'A';
+        y = text[i+1] - 'A';
+
+        text[i] = ((inv*(d*x-b*y))%26+26)%26+'A';
+        text[i+1] = ((inv*(-c*x+a*y))%26+26)%26+'A';
+    }
+
+    printf("Decrypted message: %s\n", text);
+
+    return 0;
+}
