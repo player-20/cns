@@ -1,0 +1,33 @@
+#include <stdio.h>
+#include <ctype.h>
+
+int main() {
+    char msg[100];
+    char key[] = "QWERTYUIOPASDFGHJKLZXCVBNM";
+    int i, j;
+
+    printf("Enter message: ");
+    fgets(msg, sizeof(msg), stdin);
+
+    for (i = 0; msg[i] != '\0'; i++) {
+        msg[i] = toupper(msg[i]);
+
+        if (msg[i] >= 'A' && msg[i] <= 'Z')
+            msg[i] = key[msg[i] - 'A'];
+    }
+
+    printf("Encrypted message: %s", msg);
+
+    for (i = 0; msg[i] != '\0'; i++) {
+        for (j = 0; j < 26; j++) {
+            if (msg[i] == key[j]) {
+                msg[i] = 'A' + j;
+                break;
+            }
+        }
+    }
+
+    printf("Decrypted message: %s", msg);
+
+    return 0;
+}
