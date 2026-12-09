@@ -1,0 +1,29 @@
+#include <stdio.h>
+
+int main() {
+    char msg[100];
+    int i, key;
+
+    printf("Enter message: ");
+    fgets(msg, sizeof(msg), stdin);
+
+    printf("Enter key: ");
+    scanf("%d", &key);
+    key = (key % 26 + 26) % 26;
+
+    for (i = 0; msg[i] != '\0'; i++) {
+        if (msg[i] >= 'a' && msg[i] <= 'z')
+            msg[i] = (msg[i] - 'a' + key) % 26 + 'a';
+    }
+
+    printf("Encrypted message: %s", msg);
+
+    for (i = 0; msg[i] != '\0'; i++) {
+        if (msg[i] >= 'a' && msg[i] <= 'z')
+            msg[i] = (msg[i] - 'a' - key + 26) % 26 + 'a';
+    }
+
+    printf("Decrypted message: %s", msg);
+
+    return 0;
+}
