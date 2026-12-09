@@ -1,0 +1,43 @@
+#include <stdio.h>
+#include <string.h>
+#include <openssl/evp.h>
+
+int main() {
+    unsigned char msg[] = "welcome to ISE";
+    unsigned char key[] = "1234567890123456";
+    unsigned char iv[] = "abcdefghijklmnop";
+    unsigned char cipher[100], decrypted[100];
+    int len, total, i;
+
+    EVP_CIPHER_CTX *ctx = EVP_CIPHER_CTX_new();
+
+    // Encryption
+    EVP_EncryptInit_ex(ctx, EVP_aes_128_cbc(), NULL, key, iv);
+
+    EVP_EncryptUpdate(ctx, cipher, &len, msg, strlen((char *)msg));
+    total = len;
+
+    EVP_EncryptFinal_ex(ctx, cipher + total, &len);
+    total += len;
+
+    printf("Original message: %s\n", msg);
+
+    printf("Encrypted message: ");
+    for (i = 0; i < total; i++)
+        printf("%02X ", cipher[i]);
+
+    // Decryption
+    EVP_DecryptInit_ex(ctx, EVP_aes_128_cbc(), NULL, key, iv);
+
+    EVP_DecryptUpdate(ctx, decrypted, &len, cipher, total);
+    i = len;
+
+    EVP_DecryptFinal_ex(ctx, decrypted + i, &len);
+    decrypted[i + len] = '\0';
+
+    printf("\nDecrypted message: %s\n", decrypted);
+
+    EVP_CIPHER_CTX_free(ctx);
+
+    return 0;
+}
